@@ -1246,3 +1246,13 @@ h1, h2, h3, p { margin: 0; }
   .daily-art { width: 56px; height: 56px; }
   .clue-card.is-emoji .clue-art { width: 100px; }
 }
+
+/* Мелкие детали поверх картинок */
+.modal-close {
+  z-index: 3;
+  background: rgba(10, 6, 17, .72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-color: var(--line-strong);
+}
+.footnote a { color: var(--cyan); text-underline-offset: 2px; }
