@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0713">
+  <meta name="description" content="МЕМ-ГАРДЕРОБ — игра про 200 мемов и трендов TikTok fashion 2024–2026. Угадай тренд по описанию, собери коллекцию и прокачай уровень.">
+  <meta property="og:title" content="МЕМ-ГАРДЕРОБ — 200 мемов TikTok fashion">
+  <meta property="og:description" content="Угадай тренд по описанию, отличи реальный мем от выдумки и собери коллекцию из 200 карточек.">
+  <meta property="og:type" content="website">
+  <title>МЕМ-ГАРДЕРОБ — игра про 200 мемов TikTok fashion</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="topbar">
+    <button class="logo" type="button" data-nav="home" aria-label="На главную">МЕМ<span>·</span>FIT</button>
+    <nav class="nav" aria-label="Навигация">
+      <button type="button" data-nav="home" class="nav-link is-active">Играть</button>
+      <button type="button" data-nav="collection" class="nav-link">Коллекция</button>
+      <button type="button" data-nav="achievements" class="nav-link">Ачивки</button>
+      <button type="button" id="soundBtn" class="icon-btn" aria-label="Переключить звук" title="Звук">🔊</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- ЭКРАН: ГЛАВНАЯ -->
+    <section id="screen-home" class="screen is-active" aria-label="Главная">
+      <div class="hero">
+        <div class="eyebrow"><span class="live-dot"></span> 200 мемов · TikTok fashion · 2024–2026</div>
+        <h1 class="hero-title">МЕМ-<br><span class="grad">ГАРДЕРОБ</span></h1>
+        <p class="lede">Ты живёшь в фэшн-TikTok или просто листаешь? Узнай тренд по описанию, собери все 200 мемов и докажи, что не зря провёл там столько времени.</p>
+        <div class="stat-row">
+          <div class="stat"><b id="statLevel">1</b><span>уровень</span></div>
+          <div class="stat"><b id="statUnlocked">0/200</b><span>собрано</span></div>
+          <div class="stat"><b id="statBest">0</b><span>рекорд</span></div>
+          <div class="stat"><b id="statStreak">0</b><span>лучший стрик</span></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Выбери режим</h2>
+        <button type="button" class="filters-toggle" id="filtersToggle">Все категории ▾</button>
+      </div>
+      <div class="filters" id="catFilters" role="group" aria-label="Фильтр категорий"></div>
+
+      <div class="modes">
+        <button type="button" class="mode-card mode-classic" data-mode="classic">
+          <span class="mode-badge">основной</span>
+          <span class="mode-emoji">🎀</span>
+          <span class="mode-name">Угадай мем</span>
+          <span class="mode-desc">Описание тренда + 4 варианта. 10 вопросов, таймер и стрик.</span>
+          <span class="mode-cta">Играть <i>→</i></span>
+        </button>
+        <button type="button" class="mode-card mode-emoji" data-mode="emoji">
+          <span class="mode-badge">сложно</span>
+          <span class="mode-emoji">🤯</span>
+          <span class="mode-name">Только эмодзи</span>
+          <span class="mode-desc">Никаких описаний. Только два эмодзи и твоя интуиция.</span>
+          <span class="mode-cta">Рискнуть <i>→</i></span>
+        </button>
+        <button type="button" class="mode-card mode-truth" data-mode="truth">
+          <span class="mode-badge">детектор</span>
+          <span class="mode-emoji">🕵️</span>
+          <span class="mode-name">Мем или нет</span>
+          <span class="mode-desc">12 трендов: половина реальные, половина выдуманы. Не попались.</span>
+          <span class="mode-cta">Проверить <i>→</i></span>
+        </button>
+      </div>
+
+      <div class="daily" id="dailyCard">
+        <div class="daily-left">
+          <span class="daily-label">Мем дня</span>
+          <div class="daily-emoji" id="dailyEmoji">🎀</div>
+        </div>
+        <div class="daily-body">
+          <b id="dailyName">—</b>
+          <p id="dailyTip">—</p>
+        </div>
+        <button type="button" class="btn ghost" id="dailyBtn">Челлендж дня <span>→</span></button>
+      </div>
+
+      <div class="how">
+        <div class="how-item"><b>01</b><span>10 вопросов, 4 варианта и таймер. Ошибся — увидишь правильный ответ и факт о тренде.</span></div>
+        <div class="how-item"><b>02</b><span>Каждый верный ответ открывает мем в коллекции. Цель — собрать все 200.</span></div>
+        <div class="how-item"><b>03</b><span>XP, уровни, 12 ачивок, рекорды и челлендж дня. Прогресс хранится в браузере.</span></div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+      <p class="footnote">Мемы — это шутка, а не инструкция. Все тренды собраны из открытых обсуждений TikTok 2024–2026.</p>
+    </section>
+
+    <!-- ЭКРАН: ВИКТОРИНА -->
+    <section id="screen-quiz" class="screen" aria-label="Викторина">
+      <div class="quiz-top">
+        <button type="button" class="icon-btn" data-nav="home" aria-label="Выйти">←</button>
+        <div class="dots" id="quizDots"></div>
+        <div class="quiz-score"><b id="qScore">0</b><small>очков</small></div>
+      </div>
+      <div class="timer"><i id="timerBar"></i></div>
+      <div class="quiz-meta">
+        <span class="chip small" id="qModeLabel">Угадай мем</span>
+        <span class="streak" id="qStreak">🔥 x1</span>
+        <span class="kbd-hint">клавиши 1–4</span>
+      </div>
+
+      <div class="clue-card">
+        <div class="clue-emoji" id="qEmoji">🎀</div>
+        <div class="chip" id="qCat">эстетика</div>
+        <p class="clue-text" id="qClue">…</p>
+        <p class="hint-line" id="qHint" hidden></p>
+        <div class="lifelines" id="lifelines">
+          <button type="button" data-life="fifty">⚡ 50/50</button>
+          <button type="button" data-life="hint">💡 Подсказка</button>
+          <button type="button" data-life="skip">⏭ Пропустить</button>
+        </div>
+      </div>
+
+      <div class="answers" id="answers"></div>
+
+      <div class="reveal" id="reveal" aria-live="polite" hidden>
+        <div class="reveal-head">
+          <span class="reveal-mark" id="revealMark">✅</span>
+          <div>
+            <b id="revealName">—</b>
+            <small id="revealYear">—</small>
+          </div>
+        </div>
+        <p id="revealTip">—</p>
+        <button type="button" class="btn primary" id="nextBtn">Дальше <span>→</span></button>
+      </div>
+    </section>
+
+    <!-- ЭКРАН: РЕЗУЛЬТАТ -->
+    <section id="screen-result" class="screen" aria-label="Результат">
+      <div class="result-card">
+        <div class="result-emoji" id="resultEmoji">🏆</div>
+        <span class="result-kicker" id="resultKicker">раунд завершён</span>
+        <div class="result-score" id="resultScore">0</div>
+        <div class="result-rank" id="resultRank">—</div>
+        <div class="result-sub" id="resultSub">—</div>
+        <div class="share-grid" id="shareGrid" aria-label="Результат по вопросам"></div>
+        <div class="result-actions">
+          <button type="button" class="btn primary" id="againBtn">Ещё раунд <span>↻</span></button>
+          <button type="button" class="btn ghost" data-nav="collection">Коллекция</button>
+          <button type="button" class="btn ghost" id="shareBtn">Поделиться</button>
+        </div>
+        <div class="unlocked-strip">
+          <span class="unlocked-label">Новые мемы в коллекции</span>
+          <div class="unlocked-list" id="unlockedList"></div>
+        </div>
+        <div class="missed" id="missedWrap">
+          <h3>Что стоило запомнить</h3>
+          <div id="missedList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН: МЕМ ИЛИ НЕТ -->
+    <section id="screen-truth" class="screen" aria-label="Мем или нет">
+      <div class="quiz-top">
+        <button type="button" class="icon-btn" data-nav="home" aria-label="Выйти">←</button>
+        <div class="dots" id="truthDots"></div>
+        <div class="quiz-score"><b id="truthScore">0</b><small>очков</small></div>
+      </div>
+      <div class="truth-card" id="truthCard">
+        <span class="truth-kicker">тренд или выдумка?</span>
+        <div class="clue-emoji" id="truthEmoji">🎀</div>
+        <h2 class="truth-name" id="truthName">—</h2>
+        <p class="truth-clue" id="truthClue">—</p>
+        <div class="truth-actions">
+          <button type="button" class="btn truth-real" id="truthReal">Это реальный тренд</button>
+          <button type="button" class="btn truth-fake" id="truthFake">Такого не было</button>
+        </div>
+        <div class="truth-reveal" id="truthReveal" aria-live="polite" hidden>
+          <div class="truth-verdict" id="truthVerdict">—</div>
+          <p id="truthFact">—</p>
+          <button type="button" class="btn primary" id="truthNext">Дальше <span>→</span></button>
+        </div>
+      </div>
+      <p class="footnote">Подсказка: выдуманные тренды звучат логично, но их не существует. Читай внимательно.</p>
+    </section>
+
+    <!-- ЭКРАН: РЕЗУЛЬТАТ ДЕТЕКТОРА -->
+    <section id="screen-truth-result" class="screen" aria-label="Результат детектора">
+      <div class="result-card">
+        <div class="result-emoji" id="trEmoji">🕵️</div>
+        <span class="result-kicker">детектор завершён</span>
+        <div class="result-score" id="trScore">0</div>
+        <div class="result-rank" id="trRank">—</div>
+        <div class="result-sub" id="trSub">—</div>
+        <div class="share-grid" id="trGrid"></div>
+        <div class="result-actions">
+          <button type="button" class="btn primary" id="trAgain">Ещё раз <span>↻</span></button>
+          <button type="button" class="btn ghost" data-nav="home">На главную</button>
+        </div>
+        <div class="missed">
+          <h3>Провалы детектора</h3>
+          <div id="trMissed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЭКРАН: КОЛЛЕКЦИЯ -->
+    <section id="screen-collection" class="screen" aria-label="Коллекция">
+      <div class="page-head">
+        <div>
+          <span class="result-kicker">твой гардероб мемов</span>
+          <h1 class="page-title">Коллекция</h1>
+        </div>
+        <div class="collection-lvl">
+          <b id="colLevel">1</b>
+          <span>уровень</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-head"><span id="colProgressLabel">0 из 200</span><span id="colProgressPct">0%</span></div>
+        <div class="progress"><i id="colProgressBar"></i></div>
+      </div>
+      <div class="collection-tools">
+        <input type="search" id="colSearch" placeholder="Найти мем…" aria-label="Поиск по коллекции" autocomplete="off">
+        <div class="filters compact" id="colFilters"></div>
+      </div>
+      <div class="collection-grid" id="collectionGrid"></div>
+      <div class="empty" id="colEmpty" hidden>Ничего не нашлось. Попробуй другое слово.</div>
+      <p class="footnote">Мем открывается в коллекции, когда ты угадываешь его правильно.</p>
+    </section>
+
+    <!-- ЭКРАН: ДОСТИЖЕНИЯ -->
+    <section id="screen-achievements" class="screen" aria-label="Достижения">
+      <div class="page-head">
+        <div>
+          <span class="result-kicker">прогресс</span>
+          <h1 class="page-title">Ачивки</h1>
+        </div>
+        <div class="collection-lvl"><b id="achCount">0/12</b><span>получено</span></div>
+      </div>
+      <div class="ach-list" id="achList"></div>
+      <div class="stats-panel">
+        <h3>Статистика</h3>
+        <div class="stats-grid" id="statsGrid"></div>
+        <button type="button" class="btn ghost danger" id="resetBtn">Сбросить прогресс</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button type="button" class="icon-btn modal-close" data-close="1" aria-label="Закрыть">✕</button>
+      <div class="clue-emoji small" id="modalEmoji">🎀</div>
+      <span class="chip" id="modalCat">эстетика</span>
+      <h2 id="modalName">—</h2>
+      <span class="modal-year" id="modalYear">—</span>
+      <p id="modalClue">—</p>
+      <p class="modal-tip" id="modalTip">—</p>
+    </div>
+  </div>
+
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0a0611;color:#f7f3ff;font-family:sans-serif;text-align:center;padding:24px">
+      <p>Для игры нужен JavaScript — включи его и обнови страницу.</p>
+    </div>
+  </noscript>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="assets/data/aesthetic.js"></script>
+  <script src="assets/data/things.js"></script>
+  <script src="assets/data/beauty.js"></script>
+  <script src="assets/data/social.js"></script>
+  <script src="assets/data/fakes.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
