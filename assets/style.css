@@ -180,7 +180,7 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .hero-title {
-  font-size: clamp(54px, 12vw, 112px);
+  font-size: clamp(46px, 13.5vw, 112px);
   line-height: .86;
   font-weight: 900;
   letter-spacing: -.055em;
@@ -872,6 +872,7 @@ h1, h2, h3, p { margin: 0; }
 .mode-card:focus-visible { outline-offset: 4px; }
 
 @media (max-width: 560px) {
+  .eyebrow { font-size: 11px; letter-spacing: .06em; padding: 6px 10px; }
   .logo { font-size: 15px; }
   .nav { gap: 2px; }
   .nav-link { padding: 7px; font-size: 12px; }
