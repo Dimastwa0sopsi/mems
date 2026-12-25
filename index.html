@@ -8,8 +8,11 @@
   <meta property="og:title" content="МЕМ-ГАРДЕРОБ — 200 мемов TikTok fashion">
   <meta property="og:description" content="Угадай тренд по описанию, отличи реальный мем от выдумки и собери коллекцию из 200 карточек.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://dimastwa0sopsi.github.io/mems/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <title>МЕМ-ГАРДЕРОБ — игра про 200 мемов TikTok fashion</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/img/hero.webp">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -32,12 +35,21 @@
       <div class="hero">
         <div class="eyebrow"><span class="live-dot"></span> 200 мемов · TikTok fashion · 2024–2026</div>
         <h1 class="hero-title">МЕМ-<br><span class="grad">ГАРДЕРОБ</span></h1>
-        <p class="lede">Ты живёшь в фэшн-TikTok или просто листаешь? Узнай тренд по описанию, собери все 200 мемов и докажи, что не зря провёл там столько времени.</p>
-        <div class="stat-row">
-          <div class="stat"><b id="statLevel">1</b><span>уровень</span></div>
-          <div class="stat"><b id="statUnlocked">0/200</b><span>собрано</span></div>
-          <div class="stat"><b id="statBest">0</b><span>рекорд</span></div>
-          <div class="stat"><b id="statStreak">0</b><span>лучший стрик</span></div>
+        <div class="hero-body">
+          <div class="hero-copy">
+            <p class="lede">Ты живёшь в фэшн-TikTok или просто листаешь? Узнай тренд по картинке и описанию, собери все 200 мемов и докажи, что не зря провёл там столько времени.</p>
+            <div class="stat-row">
+              <div class="stat"><b id="statLevel">1</b><span>уровень</span></div>
+              <div class="stat"><b id="statUnlocked">0/200</b><span>собрано</span></div>
+              <div class="stat"><b id="statBest">0</b><span>рекорд</span></div>
+              <div class="stat"><b id="statStreak">0</b><span>лучший стрик</span></div>
+            </div>
+          </div>
+          <figure class="hero-art">
+            <img src="assets/img/hero.webp" alt="Манекен в леопардовом пальто и узких очках в окружении банта, хромированной сумки, балеток, крабика и пушистого брелока" width="1200" height="1200" fetchpriority="high">
+            <figcaption class="hero-tag">200 мемов</figcaption>
+            <span class="hero-tag hero-tag--alt">2024–2026</span>
+          </figure>
         </div>
       </div>
 
@@ -49,22 +61,28 @@
 
       <div class="modes">
         <button type="button" class="mode-card mode-classic" data-mode="classic">
-          <span class="mode-badge">основной</span>
-          <span class="mode-emoji">🎀</span>
+          <span class="mode-thumb">
+            <img src="assets/img/mode-quiz.webp" alt="" width="900" height="900" loading="lazy">
+            <span class="mode-badge">основной</span>
+          </span>
           <span class="mode-name">Угадай мем</span>
           <span class="mode-desc">Описание тренда + 4 варианта. 10 вопросов, таймер и стрик.</span>
           <span class="mode-cta">Играть <i>→</i></span>
         </button>
         <button type="button" class="mode-card mode-emoji" data-mode="emoji">
-          <span class="mode-badge">сложно</span>
-          <span class="mode-emoji">🤯</span>
+          <span class="mode-thumb">
+            <img src="assets/img/mode-emoji.webp" alt="" width="900" height="900" loading="lazy">
+            <span class="mode-badge">сложно</span>
+          </span>
           <span class="mode-name">Только эмодзи</span>
-          <span class="mode-desc">Никаких описаний. Только два эмодзи и твоя интуиция.</span>
+          <span class="mode-desc">Никаких описаний. Только картинка из эмодзи и твоя интуиция.</span>
           <span class="mode-cta">Рискнуть <i>→</i></span>
         </button>
         <button type="button" class="mode-card mode-truth" data-mode="truth">
-          <span class="mode-badge">детектор</span>
-          <span class="mode-emoji">🕵️</span>
+          <span class="mode-thumb">
+            <img src="assets/img/mode-truth.webp" alt="" width="900" height="900" loading="lazy">
+            <span class="mode-badge">детектор</span>
+          </span>
           <span class="mode-name">Мем или нет</span>
           <span class="mode-desc">12 трендов: половина реальные, половина выдуманы. Не попались.</span>
           <span class="mode-cta">Проверить <i>→</i></span>
@@ -74,7 +92,7 @@
       <div class="daily" id="dailyCard">
         <div class="daily-left">
           <span class="daily-label">Мем дня</span>
-          <div class="daily-emoji" id="dailyEmoji">🎀</div>
+          <img class="daily-art" id="dailyArt" src="assets/img/memes/demure.webp" alt="" width="800" height="800" loading="lazy">
         </div>
         <div class="daily-body">
           <b id="dailyName">—</b>
@@ -85,14 +103,14 @@
 
       <div class="how">
         <div class="how-item"><b>01</b><span>10 вопросов, 4 варианта и таймер. Ошибся — увидишь правильный ответ и факт о тренде.</span></div>
-        <div class="how-item"><b>02</b><span>Каждый верный ответ открывает мем в коллекции. Цель — собрать все 200.</span></div>
+        <div class="how-item"><b>02</b><span>Каждый верный ответ открывает мем в коллекции — у каждого свой постер. Цель — собрать все 200.</span></div>
         <div class="how-item"><b>03</b><span>XP, уровни, 12 ачивок, рекорды и челлендж дня. Прогресс хранится в браузере.</span></div>
       </div>
 
       <div class="ticker" aria-hidden="true">
         <div class="ticker-track" id="tickerTrack"></div>
       </div>
-      <p class="footnote">Мемы — это шутка, а не инструкция. Все тренды собраны из открытых обсуждений TikTok 2024–2026.</p>
+      <p class="footnote">Мемы — это шутка, а не инструкция. Все тренды собраны из открытых обсуждений TikTok 2024–2026. Иллюстрации эмодзи — <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a> (CC-BY 4.0), обложки и постеры сделаны для игры.</p>
     </section>
 
     <!-- ЭКРАН: ВИКТОРИНА -->
@@ -109,15 +127,21 @@
         <span class="kbd-hint">клавиши 1–4</span>
       </div>
 
-      <div class="clue-card">
-        <div class="clue-emoji" id="qEmoji">🎀</div>
-        <div class="chip" id="qCat">эстетика</div>
-        <p class="clue-text" id="qClue">…</p>
-        <p class="hint-line" id="qHint" hidden></p>
-        <div class="lifelines" id="lifelines">
-          <button type="button" data-life="fifty">⚡ 50/50</button>
-          <button type="button" data-life="hint">💡 Подсказка</button>
-          <button type="button" data-life="skip">⏭ Пропустить</button>
+      <div class="clue-card" id="clueCard">
+        <div class="clue-visual">
+          <img class="clue-art" id="qArt" src="assets/img/memes/demure.webp" alt="" width="800" height="800">
+          <div class="clue-tags">
+            <span class="chip" id="qCat">эстетика</span>
+          </div>
+        </div>
+        <div class="clue-main">
+          <p class="clue-text" id="qClue">…</p>
+          <p class="hint-line" id="qHint" hidden></p>
+          <div class="lifelines" id="lifelines">
+            <button type="button" data-life="fifty">⚡ 50/50</button>
+            <button type="button" data-life="hint">💡 Подсказка</button>
+            <button type="button" data-life="skip">⏭ Пропустить</button>
+          </div>
         </div>
       </div>
 
@@ -139,6 +163,7 @@
     <!-- ЭКРАН: РЕЗУЛЬТАТ -->
     <section id="screen-result" class="screen" aria-label="Результат">
       <div class="result-card">
+        <div class="result-bg" aria-hidden="true"></div>
         <div class="result-emoji" id="resultEmoji">🏆</div>
         <span class="result-kicker" id="resultKicker">раунд завершён</span>
         <div class="result-score" id="resultScore">0</div>
@@ -228,7 +253,7 @@
       </div>
       <div class="collection-grid" id="collectionGrid"></div>
       <div class="empty" id="colEmpty" hidden>Ничего не нашлось. Попробуй другое слово.</div>
-      <p class="footnote">Мем открывается в коллекции, когда ты угадываешь его правильно.</p>
+      <p class="footnote">Мем открывается в коллекции, когда ты угадываешь его правильно. Заблокированные карточки специально размыты — интрига.</p>
     </section>
 
     <!-- ЭКРАН: ДОСТИЖЕНИЯ -->
@@ -253,7 +278,10 @@
     <div class="modal-backdrop" data-close="1"></div>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName">
       <button type="button" class="icon-btn modal-close" data-close="1" aria-label="Закрыть">✕</button>
-      <div class="clue-emoji small" id="modalEmoji">🎀</div>
+      <div class="modal-art">
+        <img id="modalArt" src="assets/img/memes/demure.webp" alt="" width="800" height="800">
+        <span class="modal-emoji" id="modalEmoji">🎀</span>
+      </div>
       <span class="chip" id="modalCat">эстетика</span>
       <h2 id="modalName">—</h2>
       <span class="modal-year" id="modalYear">—</span>

@@ -27,6 +27,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const byId = (id) => MEMES.find((m) => m.id === id);
+  const artOf = (m) => `assets/img/memes/${m.id}.webp`;
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -190,7 +191,8 @@
 
   function renderDaily() {
     const meme = MEMES[hashStr(todayKey()) % TOTAL];
-    $('#dailyEmoji').textContent = meme.emoji;
+    $('#dailyArt').src = artOf(meme);
+    $('#dailyArt').alt = `Иллюстрация мема: ${meme.emoji}`;
     $('#dailyName').textContent = meme.name;
     $('#dailyTip').textContent = meme.tip;
     const done = profile.daily.date === todayKey() ? profile.daily.score : 0;
@@ -259,12 +261,13 @@
     run.timeLeft = run.seconds;
     tickCount = 0;
 
-    $('#qEmoji').textContent = q.meme.emoji;
     $('#qCat').textContent = CATS[q.meme.cat].label;
+    $('#qArt').src = artOf(q.meme);
+    $('#qArt').alt = `Иллюстрация: ${q.meme.emoji}`;
+    $('#clueCard').classList.toggle('is-emoji', run.mode === 'emoji');
     $('#qClue').textContent = run.mode === 'emoji'
-      ? 'Два эмодзи. Никаких подсказок. Угадай, что за тренд — и не облажайся.'
+      ? 'Никаких описаний. Угадай тренд по картинке из эмодзи — и не облажайся.'
       : q.meme.clue;
-    $('#qEmoji').style.fontSize = run.mode === 'emoji' ? 'clamp(76px, 16vw, 128px)' : '';
 
     $('#qHint').hidden = true;
     $('#qHint').textContent = '';
@@ -289,6 +292,12 @@
     renderDots();
     updateTimerBar();
     startTimer();
+
+    const upcoming = run.questions[run.index + 1];
+    if (upcoming) {
+      const pre = new Image();
+      pre.src = artOf(upcoming.meme);
+    }
   }
 
   function renderDots() {
@@ -677,10 +686,12 @@
       const isNew = profile.newIds.includes(m.id);
       return `
         <button type="button" class="col-card${open ? '' : ' locked'}${isNew ? ' new' : ''}" data-meme="${m.id}">
-          <span class="col-emoji">${open ? m.emoji : '❔'}</span>
+          <span class="col-thumb">
+            <img src="${artOf(m)}" alt="" width="800" height="800" loading="lazy" decoding="async">
+            ${open ? '' : '<span class="col-lock">🔒</span>'}
+          </span>
           <span class="col-name">${open ? esc(m.name) : '???'}</span>
           <span class="col-meta">${open ? m.year : 'не открыт'}</span>
-          ${open ? '' : '<span class="lock">🔒</span>'}
         </button>`;
     }).join('');
 
@@ -696,6 +707,8 @@
   }
 
   function openMeme(m) {
+    $('#modalArt').src = artOf(m);
+    $('#modalArt').alt = `Иллюстрация: ${m.emoji}`;
     $('#modalEmoji').textContent = m.emoji;
     $('#modalCat').textContent = CATS[m.cat].label;
     $('#modalName').textContent = m.name;
